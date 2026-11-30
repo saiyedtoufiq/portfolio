@@ -260,7 +260,7 @@ export const portfolioData: PortfolioData = {
     {
       id: 2,
       slug: 'gfacility-workplace-management',
-      title: 'Workplace & Service Management (Gfacility)',
+      title: 'Workplace & Service Management',
       subtitle: 'Multi-Tenant Enterprise SaaS Platform',
       description:
         'Multi-module platform for corporate service bookings, room scheduling, and helpdesk ticketing. Engineered with RBAC, queue-based asynchronous workflows, and deep Google & Microsoft Workspace calendar integration.',
