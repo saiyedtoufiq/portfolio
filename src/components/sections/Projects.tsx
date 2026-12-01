@@ -13,6 +13,7 @@ import {
   Calendar,
   Users,
   Zap,
+  Truck,
   ArrowUpRight,
   Images,
 } from 'lucide-react';
@@ -25,6 +26,7 @@ export default function Projects() {
 
   const projectIcons: Record<string, React.ReactNode> = {
     '🏢': <Building2 className="w-6 h-6 text-sky-500 dark:text-sky-300" />,
+    '🚚': <Truck className="w-6 h-6 text-sky-500 dark:text-sky-300" />,
     '🗓️': <Calendar className="w-6 h-6 text-indigo-500 dark:text-indigo-300" />,
     '🏆': <Trophy className="w-6 h-6 text-amber-500 dark:text-amber-300" />,
     '🤝': <Users className="w-6 h-6 text-violet-500 dark:text-violet-300" />,

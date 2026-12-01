@@ -14,6 +14,7 @@ import {
   Users,
   GraduationCap,
   Zap,
+  Truck,
   CheckCircle2,
   Maximize2,
   X,
@@ -51,6 +52,7 @@ export default function ProjectDetailClient({
 
   const projectIcons: Record<string, React.ReactNode> = {
     '🏢': <Building2 className="w-7 h-7 text-sky-500 dark:text-sky-300" />,
+    '🚚': <Truck className="w-7 h-7 text-sky-500 dark:text-sky-300" />,
     '🗓️': <Calendar className="w-7 h-7 text-indigo-500 dark:text-indigo-300" />,
     '🏆': <Trophy className="w-7 h-7 text-amber-500 dark:text-amber-300" />,
     '🤝': <Users className="w-7 h-7 text-violet-500 dark:text-violet-300" />,
