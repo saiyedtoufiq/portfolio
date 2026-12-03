@@ -19,35 +19,23 @@ export default function RightVerticalNav() {
   const [activeSection, setActiveSection] = useState('home');
   const [scrollProgress, setScrollProgress] = useState(0);
   const [hoveredSection, setHoveredSection] = useState<string | null>(null);
-  const [wheelPreviewSection, setWheelPreviewSection] = useState<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navRef = useRef<HTMLElement | null>(null);
   const activeSectionRef = useRef(activeSection);
   const programmaticScrollUntilRef = useRef(0);
-  const wheelPreviewTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     activeSectionRef.current = activeSection;
   }, [activeSection]);
 
-  const scrollTo = useCallback((id: string, showPreview = false) => {
+  const scrollTo = useCallback((id: string) => {
     const el = document.getElementById(id);
     if (el) {
       activeSectionRef.current = id;
       setActiveSection(id);
       programmaticScrollUntilRef.current = performance.now() + 750;
       el.scrollIntoView({ behavior: 'smooth' });
-
-      if (showPreview) {
-        setWheelPreviewSection(id);
-        if (wheelPreviewTimeoutRef.current) {
-          clearTimeout(wheelPreviewTimeoutRef.current);
-        }
-        wheelPreviewTimeoutRef.current = setTimeout(() => {
-          setWheelPreviewSection(null);
-        }, 950);
-      }
     }
     setMobileMenuOpen(false);
   }, []);
@@ -117,14 +105,7 @@ export default function RightVerticalNav() {
       const nextIndex = Math.min(sectionList.length - 1, Math.max(0, safeIndex + direction));
 
       if (nextIndex !== safeIndex) {
-        scrollTo(sectionList[nextIndex].id, true);
-      } else {
-        // Still flash the boundary section label so user gets tactile feedback
-        setWheelPreviewSection(sectionList[safeIndex].id);
-        if (wheelPreviewTimeoutRef.current) clearTimeout(wheelPreviewTimeoutRef.current);
-        wheelPreviewTimeoutRef.current = setTimeout(() => {
-          setWheelPreviewSection(null);
-        }, 700);
+        scrollTo(sectionList[nextIndex].id);
       }
     };
 
@@ -132,7 +113,6 @@ export default function RightVerticalNav() {
     return () => {
       navEl.removeEventListener('wheel', handleWheel);
       if (resetDeltaTimeout) clearTimeout(resetDeltaTimeout);
-      if (wheelPreviewTimeoutRef.current) clearTimeout(wheelPreviewTimeoutRef.current);
     };
   }, [scrollTo]);
 
@@ -187,7 +167,6 @@ export default function RightVerticalNav() {
             {sectionList.map(sec => {
               const isActive = activeSection === sec.id;
               const isHovered = hoveredSection === sec.id;
-              const showTooltip = isHovered || wheelPreviewSection === sec.id;
 
               return (
                 <div
@@ -196,23 +175,29 @@ export default function RightVerticalNav() {
                   onMouseEnter={() => setHoveredSection(sec.id)}
                   onMouseLeave={() => setHoveredSection(null)}
                 >
-                  {/* Floating Glass Label on Hover or Wheel Step */}
-                  <AnimatePresence>
-                    {showTooltip && (
-                      <motion.div
-                        initial={{ opacity: 0, x: 10, scale: 0.95 }}
-                        animate={{ opacity: 1, x: 0, scale: 1 }}
-                        exit={{ opacity: 0, x: 10, scale: 0.95 }}
-                        transition={{ duration: 0.15 }}
-                        className="absolute right-full mr-5 whitespace-nowrap pointer-events-none z-50 flex items-center gap-2 px-3.5 py-1.5 rounded-full liquid-glass text-xs font-medium text-slate-800 dark:text-white shadow-xl"
-                      >
-                        <span className="font-serif italic text-sky-500 dark:text-sky-300">
-                          {sec.index}
-                        </span>
-                        <span>{sec.label}</span>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                  {/* Always-Visible Liquid Glass Section Label */}
+                  <button
+                    onClick={() => scrollTo(sec.id)}
+                    aria-label={`Jump to ${sec.label}`}
+                    className={`absolute right-full mr-4 whitespace-nowrap z-50 flex items-center gap-2 px-3 py-1 rounded-full text-xs transition-all duration-300 cursor-pointer ${
+                      isActive
+                        ? 'liquid-glass border-sky-400/60 dark:border-sky-400/50 bg-sky-500/15 dark:bg-sky-400/15 text-slate-900 dark:text-white font-semibold shadow-[0_0_20px_rgba(56,189,248,0.28)] scale-105 opacity-100'
+                        : isHovered
+                        ? 'liquid-glass text-slate-900 dark:text-white border-sky-400/40 font-medium opacity-100 -translate-x-0.5'
+                        : 'liquid-pill text-slate-600 dark:text-slate-300 font-medium opacity-75 hover:opacity-100'
+                    }`}
+                  >
+                    <span
+                      className={`font-serif italic transition-colors ${
+                        isActive
+                          ? 'text-sky-600 dark:text-sky-300'
+                          : 'text-sky-500/80 dark:text-sky-300/75'
+                      }`}
+                    >
+                      {sec.index}
+                    </span>
+                    <span>{sec.label}</span>
+                  </button>
 
                   <button
                     onClick={() => scrollTo(sec.id)}

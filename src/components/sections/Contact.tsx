@@ -19,7 +19,7 @@ export default function Contact() {
     <section id="contact" className="py-24 sm:py-32 relative overflow-hidden bg-transparent transition-colors duration-500">
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-sky-500/10 rounded-full blur-[130px] pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 lg:pr-20 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 lg:pr-44 xl:pr-44 2xl:pr-24 relative z-10">
         {/* Section Heading */}
         <div className="text-center max-w-2xl mx-auto mb-14">
           <motion.span
