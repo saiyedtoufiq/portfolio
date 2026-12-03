@@ -1,16 +1,11 @@
 'use client';
 
 import React from 'react';
-import dynamic from 'next/dynamic';
 import { motion } from 'framer-motion';
-import { Code2, Server, Database, Zap, GraduationCap, Move } from 'lucide-react';
+import { Code2, Server, Database, Zap, GraduationCap } from 'lucide-react';
 import { portfolioData } from '../../../data/portfolio';
 import { useTheme } from '../../context/ThemeContext';
-
-const Lanyard = dynamic(() => import('../Lanyard'), {
-  ssr: false,
-  loading: () => <div className="w-full h-full bg-transparent" />,
-});
+import ProfileCard from '../ProfileCard';
 
 export default function About() {
   const { personal, highlights, education } = portfolioData;
@@ -54,40 +49,27 @@ export default function About() {
           </motion.h2>
         </div>
 
-        {/* Liquid Glass Bento Grid: Interactive 3D Lanyard + Narrative */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch mb-8">
-          {/* Interactive 3D Lanyard Badge */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="lg:col-span-5 relative min-h-[430px] sm:min-h-[480px] rounded-[32px] liquid-glass overflow-hidden flex flex-col"
-          >
-            <div className="absolute top-5 left-6 right-6 z-10 flex items-center justify-between pointer-events-none">
-              <span className="font-serif italic text-sm text-sky-600 dark:text-sky-300">
-                Engineer Pass
-              </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full liquid-pill text-[11px] font-medium text-slate-600 dark:text-slate-300">
-                <Move className="w-3 h-3 text-sky-500 dark:text-sky-300" />
-                Drag to swing
-              </span>
-            </div>
-
-            <div className="flex-1 w-full h-full min-h-[430px] sm:min-h-[480px]">
-              <Lanyard
-                frontImage={personal.avatarUrl}
-                backImage={personal.avatarUrl}
-                imageFit="cover"
-                orientation="portrait"
-                metal={isDark ? 'silver' : 'graphite'}
-                cardColor={isDark ? '#0b1224' : '#f8fafc'}
-                strapColor={isDark ? '#0f172a' : '#1e293b'}
-                size={1.05}
-                strapLength={0.25}
-              />
-            </div>
-          </motion.div>
+        {/* Liquid Glass Bento Grid: Profile Card + Narrative */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center mb-8">
+          <div className="lg:col-span-5 flex justify-center">
+            <ProfileCard
+              avatarUrl={personal.avatarUrl}
+              miniAvatarUrl={personal.avatarUrl}
+              name={personal.name}
+              title="Full Stack Engineer"
+              handle="saiyedtoufiq"
+              status="Available"
+              statusColor="#34d399"
+              contactText="Contact Me"
+              showUserInfo={true}
+              theme={isDark ? 'dark' : 'light'}
+              enableTilt={true}
+              onContactClick={() =>
+                document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
+              }
+              className="w-full max-w-[360px]"
+            />
+          </div>
 
           {/* Narrative */}
           <motion.div
