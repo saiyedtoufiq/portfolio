@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 896" width="640" height="896">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070b18" />
+      <stop offset="55%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#1e1b4b" />
+    </linearGradient>
+    <radialGradient id="glow1" cx="25%" cy="20%" r="60%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glow2" cx="85%" cy="80%" r="55%">
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="ring" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="50%" stop-color="#818cf8" />
+      <stop offset="100%" stop-color="#c084fc" />
+    </linearGradient>
+  </defs>
+
+  <rect width="640" height="896" fill="url(#bg)" />
+  <rect width="640" height="896" fill="url(#glow1)" />
+  <rect width="640" height="896" fill="url(#glow2)" />
+
+  <!-- Subtle Grid -->
+  <g stroke="#ffffff" stroke-opacity="0.04" stroke-width="1">
+    <line x1="0" y1="180" x2="640" y2="180" />
+    <line x1="0" y1="720" x2="640" y2="720" />
+    <line x1="120" y1="0" x2="120" y2="896" />
+    <line x1="520" y1="0" x2="520" y2="896" />
+  </g>
+
+  <!-- Top Header -->
+  <text x="56" y="108" fill="#7dd3fc" font-family="Georgia, serif" font-style="italic" font-size="26">
+    Portfolio Pass · 2026
+  </text>
+  <rect x="464" y="82" width="120" height="36" rx="18" fill="#10b981" fill-opacity="0.14" stroke="#34d399" stroke-opacity="0.45" />
+  <circle cx="486" cy="100" r="5" fill="#34d399" />
+  <text x="500" y="106" fill="#a7f3d0" font-family="system-ui, sans-serif" font-weight="600" font-size="15">
+    ACTIVE
+  </text>
+
+  <!-- Avatar Ring -->
+  <circle cx="320" cy="360" r="142" fill="#0b1224" stroke="url(#ring)" stroke-width="5" />
+  <circle cx="320" cy="360" r="126" fill="#0f172a" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.5" />
+  <text x="320" y="388" text-anchor="middle" fill="url(#ring)" font-family="Georgia, serif" font-style="italic" font-size="108">
+    TS
+  </text>
+
+  <!-- Name & Role -->
+  <text x="320" y="576" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="40">
+    Toufiq Rehman
+  </text>
+  <text x="320" y="628" text-anchor="middle" fill="#7dd3fc" font-family="Georgia, serif" font-style="italic" font-size="38">
+    Sayyed
+  </text>
+  <text x="320" y="684" text-anchor="middle" fill="#94a3b8" font-family="system-ui, sans-serif" font-weight="500" font-size="22">
+    Full Stack Engineer
+  </text>
+
+  <!-- Footer Strip -->
+  <rect x="56" y="756" width="528" height="84" rx="20" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.12" />
+  <text x="88" y="794" fill="#7dd3fc" font-family="system-ui, sans-serif" font-weight="600" font-size="16">
+    CORE STACK
+  </text>
+  <text x="88" y="822" fill="#e2e8f0" font-family="system-ui, sans-serif" font-weight="500" font-size="19">
+    React · Laravel · Node.js · TypeScript
+  </text>
+</svg>

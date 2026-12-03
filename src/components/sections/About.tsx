@@ -1,12 +1,20 @@
 'use client';
 
 import React from 'react';
+import dynamic from 'next/dynamic';
 import { motion } from 'framer-motion';
-import { Code2, Server, Database, Zap, GraduationCap } from 'lucide-react';
+import { Code2, Server, Database, Zap, GraduationCap, Move } from 'lucide-react';
 import { portfolioData } from '../../../data/portfolio';
+import { useTheme } from '../../context/ThemeContext';
+
+const Lanyard = dynamic(() => import('../Lanyard'), {
+  ssr: false,
+  loading: () => <div className="w-full h-full bg-transparent" />,
+});
 
 export default function About() {
   const { personal, highlights, education } = portfolioData;
+  const { isDark } = useTheme();
 
   const iconMap: Record<string, React.ReactNode> = {
     Code: <Code2 className="w-5 h-5 text-sky-500 dark:text-sky-300" />,
@@ -46,15 +54,48 @@ export default function About() {
           </motion.h2>
         </div>
 
-        {/* Liquid Glass Bento Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch mb-14">
-          {/* Narrative */}
+        {/* Liquid Glass Bento Grid: Interactive 3D Lanyard + Narrative */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch mb-8">
+          {/* Interactive 3D Lanyard Badge */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="lg:col-span-6 flex flex-col justify-between p-8 sm:p-10 rounded-[32px] liquid-glass"
+            className="lg:col-span-5 relative min-h-[430px] sm:min-h-[480px] rounded-[32px] liquid-glass overflow-hidden flex flex-col"
+          >
+            <div className="absolute top-5 left-6 right-6 z-10 flex items-center justify-between pointer-events-none">
+              <span className="font-serif italic text-sm text-sky-600 dark:text-sky-300">
+                Engineer Pass
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full liquid-pill text-[11px] font-medium text-slate-600 dark:text-slate-300">
+                <Move className="w-3 h-3 text-sky-500 dark:text-sky-300" />
+                Drag to swing
+              </span>
+            </div>
+
+            <div className="flex-1 w-full h-full min-h-[430px] sm:min-h-[480px]">
+              <Lanyard
+                frontImage={personal.avatarUrl}
+                backImage={personal.avatarUrl}
+                imageFit="cover"
+                orientation="portrait"
+                metal={isDark ? 'silver' : 'graphite'}
+                cardColor={isDark ? '#0b1224' : '#f8fafc'}
+                strapColor={isDark ? '#0f172a' : '#1e293b'}
+                size={1.05}
+                strapLength={0.25}
+              />
+            </div>
+          </motion.div>
+
+          {/* Narrative */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.08 }}
+            className="lg:col-span-7 flex flex-col justify-between p-8 sm:p-10 rounded-[32px] liquid-glass"
           >
             <div className="space-y-5">
               <div>
@@ -80,36 +121,36 @@ export default function About() {
               </span>
             </div>
           </motion.div>
+        </div>
 
-          {/* 4 Liquid Glass Highlight Cards */}
-          <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
-            {highlights.map((item, index) => (
-              <motion.div
-                key={item.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.08, duration: 0.5 }}
-                className="h-full"
-              >
-                <div className="h-full flex flex-col justify-between p-6 sm:p-7 rounded-[28px] liquid-glass-card">
-                  <div className="space-y-4">
-                    <div className="w-11 h-11 rounded-2xl liquid-pill flex items-center justify-center">
-                      {iconMap[item.icon] || <Zap className="w-5 h-5 text-sky-400" />}
-                    </div>
-
-                    <h4 className="text-lg font-bold text-slate-900 dark:text-white">
-                      {item.title}
-                    </h4>
-
-                    <p className="text-sm text-slate-600 dark:text-slate-300/90 leading-relaxed">
-                      {item.desc}
-                    </p>
+        {/* 4 Liquid Glass Highlight Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mb-14">
+          {highlights.map((item, index) => (
+            <motion.div
+              key={item.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.08, duration: 0.5 }}
+              className="h-full"
+            >
+              <div className="h-full flex flex-col justify-between p-6 sm:p-7 rounded-[28px] liquid-glass-card">
+                <div className="space-y-4">
+                  <div className="w-11 h-11 rounded-2xl liquid-pill flex items-center justify-center">
+                    {iconMap[item.icon] || <Zap className="w-5 h-5 text-sky-400" />}
                   </div>
+
+                  <h4 className="text-lg font-bold text-slate-900 dark:text-white">
+                    {item.title}
+                  </h4>
+
+                  <p className="text-sm text-slate-600 dark:text-slate-300/90 leading-relaxed">
+                    {item.desc}
+                  </p>
                 </div>
-              </motion.div>
-            ))}
-          </div>
+              </div>
+            </motion.div>
+          ))}
         </div>
 
         {/* Education */}

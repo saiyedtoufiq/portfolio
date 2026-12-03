@@ -74,6 +74,7 @@ export interface PortfolioData {
     availability: string;
     yearsExperience: number;
     cvUrl: string;
+    avatarUrl: string;
     social: {
       github: string;
       linkedin: string;
@@ -118,6 +119,7 @@ export const portfolioData: PortfolioData = {
     availability: 'Open to Full-Time Roles & Relocation',
     yearsExperience: 5,
     cvUrl: `${basePath}/Toufiq-Rehman-Sayyed-CV.pdf`,
+    avatarUrl: `${basePath}/avatar.png`,
     social: {
       github: 'https://github.com/saiyedtoufiq',
       linkedin: 'https://www.linkedin.com/in/toufiq-saiyed',
