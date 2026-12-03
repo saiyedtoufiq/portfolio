@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Code2, Server, Database, Zap, GraduationCap } from 'lucide-react';
 import { portfolioData } from '../../../data/portfolio';
@@ -10,6 +10,15 @@ import ProfileCard from '../ProfileCard';
 export default function About() {
   const { personal, highlights, education } = portfolioData;
   const { isDark } = useTheme();
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 1023px), (pointer: coarse)');
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
 
   const iconMap: Record<string, React.ReactNode> = {
     Code: <Code2 className="w-5 h-5 text-sky-500 dark:text-sky-300" />,
@@ -63,7 +72,8 @@ export default function About() {
               contactText="Contact Me"
               showUserInfo={true}
               theme={isDark ? 'dark' : 'light'}
-              enableTilt={true}
+              enableTilt={isMobile}
+              enableMobileTilt={isMobile}
               onContactClick={() =>
                 document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
               }
